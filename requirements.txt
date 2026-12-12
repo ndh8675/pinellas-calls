@@ -1,0 +1,3 @@
+# Only one tiny pinned dependency: the time-zone database (some hosts / Windows don't have one).
+# Everything else uses Python's standard library.
+tzdata==2026.6

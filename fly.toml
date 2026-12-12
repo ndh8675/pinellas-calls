@@ -1,0 +1,25 @@
+# Fly.io config (backup hosting option - see DEPLOY.md). Change the app name to something unique.
+app = "pinellas-calls-CHANGE-ME"
+primary_region = "iad"   # Ashburn, Virginia: closest low-cost region to Florida
+
+[env]
+  PORT = "8080"
+  # CONTACT = "you@example.com"   # optional: your email, shown to the data sources in the User-Agent
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"      # keep it running 24/7 so the data stays fresh
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/healthz"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "20s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

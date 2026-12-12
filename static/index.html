@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Unofficial live view of public active-call feeds for Pinellas County, Florida. Not for emergencies - call 911.">
+<meta name="robots" content="noindex">
+<title>Pinellas Active Calls (unofficial)</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><h1>Pinellas County Active Calls</h1>
+<p>Unofficial live view of public law enforcement, Fire/EMS and FHP feeds &middot; <span id="gen" role="status" aria-live="polite">loading&hellip;</span></p></header>
+<div class="warn"><b>Unofficial &mdash; not for emergencies.</b> In an emergency call <b>911</b>. Data comes from public agency pages and may be delayed, incomplete or wrong. Some agencies (for example St. Petersburg PD) publish no live feed.</div>
+<div id="alert" class="alert" hidden></div>
+<main>
+<section id="srcs" class="card" aria-label="Data sources"></section>
+<section class="card" id="listcard">
+<div class="ctl"><select id="fa" aria-label="Filter by agency"><option value="">All agencies</option></select><select id="ft" aria-label="Filter by call type"><option value="">All call types</option></select><input id="q" type="search" placeholder="Search address / type&hellip;" aria-label="Search"></div>
+<div class="mut" id="cnt"></div>
+<div class="tw"><table><thead><tr><th data-k="agency">Agency</th><th data-k="type">Type</th><th data-k="address">Location</th><th data-k="ts" class="sorted">Time</th><th data-k="status">Status / units</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+<section class="card" id="mapcard"><div id="map" role="application" aria-label="Map of active calls"></div>
+<div class="mut">Fire/EMS and FHP use agency coordinates (Fire/EMS medical calls are only given at grid level). Sheriff and Clearwater PD locations are geocoded from street or block addresses, so they are approximate. Calls that cannot be located appear in the list only.</div></section>
+</main>
+<footer>Sources: <a href="https://www.pinellassheriff.gov/activecalls" rel="noopener">Pinellas Sheriff</a>, <a href="https://911.pinellas.gov/" rel="noopener">Pinellas 911</a>, <a href="https://apps.myclearwater.com/activecalls/" rel="noopener">Clearwater PD</a>, <a href="https://trafficincidents.flhsmv.gov/SmartWebClient/CadView.aspx" rel="noopener">Florida Highway Patrol</a>. Geocoding: US Census Bureau and OpenStreetMap Nominatim. Map &copy; OpenStreetMap contributors. No tracking, no cookies. <span id="ver"></span></footer>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,15 @@
+# Optional "Blueprint" for Render (see DEPLOY.md). You can also just fill in the web form instead.
+services:
+  - type: web
+    name: pinellas-calls
+    runtime: python
+    plan: free
+    region: virginia
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: CONTACT
+        sync: false   # Render will ask you to type your email when you create the Blueprint
