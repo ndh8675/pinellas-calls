@@ -20,7 +20,8 @@ tbody tr.has-pin{cursor:pointer}tbody tr.has-pin:hover{background:#f1f5ff}
 .new{display:inline-block;margin-left:4px;padding:0 5px;border-radius:4px;background:#16a34a;color:#fff;font-size:11px;font-weight:700}
 #map{height:70vh;min-height:320px;border-radius:8px}.mut{color:var(--mut);font-size:12px;margin-top:6px}
 footer{padding:4px 14px 24px;color:var(--mut);font-size:12px}footer a{color:inherit}
-.legend{background:#fff;padding:6px 8px;border-radius:6px;font-size:12px;box-shadow:0 1px 3px #0003;line-height:1.6}
+.legend{font-size:12px;line-height:1.6;margin-top:6px;float:none;clear:both}
+#mapcard .mut{clear:both}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
 @media(max-width:700px){
  header h1{font-size:18px}
@@ -32,3 +33,23 @@ footer{padding:4px 14px 24px;color:var(--mut);font-size:12px}footer a{color:inhe
  td:first-child::before{content:""}
  #mapcard{order:-1}#map{height:45vh;min-height:260px}
 }
+/* map dots: 36 px touch target around a 16 px dot, plus popups */
+.pin-wrap{background:none;border:0}
+.pin{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.35);opacity:.9;pointer-events:none}
+.pin.approx{border:2.5px dashed #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.35)}
+.pin-n{position:absolute;top:1px;right:0;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#111827;color:#fff;font-size:11px;line-height:16px;text-align:center;pointer-events:none}
+.leaflet-marker-icon.pin-wrap{cursor:pointer}
+.leaflet-marker-icon.pin-wrap:focus-visible{outline:3px solid #2563eb;outline-offset:-4px;border-radius:50%}
+.leaflet-popup-content{margin:12px 16px 12px 12px;line-height:1.4}
+.leaflet-popup-content-wrapper{border-radius:8px}
+.pop{max-height:50vh;overflow:auto}
+.pop-head{font-weight:700;margin-bottom:6px}
+.pop-call+.pop-call{border-top:1px solid #e4e7ec;margin-top:8px;padding-top:8px}
+.pop-type{font-weight:700;font-size:15px;margin-bottom:3px}
+.pop-row{margin-top:2px}
+.pop .mut{margin:0}
+.leaflet-container a.leaflet-popup-close-button{width:28px;height:28px;font-size:20px;line-height:26px}
+@media(max-width:700px){.pop{max-height:26vh}}
+.legend{pointer-events:none}/* taps pass through the legend to dots underneath */
+.leaflet-bottom.leaflet-left,.leaflet-bottom.leaflet-right{pointer-events:none}/* legend/zoom corners never swallow taps; zoom buttons re-enable below */
+.leaflet-control-zoom{pointer-events:auto}
